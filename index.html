@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy 4th Monthsary, Leilove ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:ital,wght@0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="container">
+    <div class="card">
+      <div class="badge">✨ 4th Monthsary ✨</div>
+      <div class="heart"></div>
+
+      <h1>Happy monthsary, my Leilove!</h1>
+
+      <!-- Highlight Photo -->
+      <div class="hero-frame">
+        <img src="highlight.jpg" alt="My Leilove and I" class="hero-photo">
+        <p class="hero-caption">Always &amp; in all ways ❤️</p>
+      </div>
+
+      <!-- Love Message -->
+      <div class="message">
+        <p>
+          It's our 4th monthsary together, but it feels like we've been together for a decade. 
+          Having you by my side and celebrating our birthdays together made my heart feel so full and happy.
+        </p>
+        <p>
+          I just want to thank you for all the efforts you've made, the surprise, the cake, and the gifts 
+          that I will cherish 'til I die. I want to say thank you, and I am truly grateful to have you in my life. 
+          I can't see myself not having you by my side. I feel like I can't live my life without you, and as long 
+          as I'm alive, I will always love you to the fullest and be genuine with you for the rest of our lives.
+        </p>
+        <p class="closing">
+          Happy 4th monthsary, my Leila boo boo boo! I love you with all my heart. I love you always, in all ways!
+        </p>
+      </div>
+
+      <!-- 5-Photo Gallery Section -->
+      <section class="gallery-section">
+        <h2>Our Memories</h2>
+        <p class="gallery-hint">Tap any photo to read a note ❤️</p>
+
+        <div class="gallery">
+          <!-- Photo 1 -->
+          <div class="gallery-item" data-quote="Every moment with you is my favorite memory.">
+            <img src="photo1.jpg" alt="Memory 1">
+            <div class="overlay"><span>View ❤️</span></div>
+          </div>
+
+          <!-- Photo 2 -->
+          <div class="gallery-item" data-quote="In a sea of people, my eyes will always search for you.">
+            <img src="photo2.jpg" alt="Memory 2">
+            <div class="overlay"><span>View ❤️</span></div>
+          </div>
+
+          <!-- Photo 3 -->
+          <div class="gallery-item" data-quote="Thank you for being my safe place and my happiest adventure.">
+            <img src="photo3.jpg" alt="Memory 3">
+            <div class="overlay"><span>View ❤️</span></div>
+          </div>
+
+          <!-- Photo 4 -->
+          <div class="gallery-item" data-quote="Celebrating life and birthdays with you makes everything sweeter.">
+            <img src="photo4.jpg" alt="Memory 4">
+            <div class="overlay"><span>View ❤️</span></div>
+          </div>
+
+          <!-- Photo 5 -->
+          <div class="gallery-item" data-quote="I love you always, in all ways, my Leila boo boo boo.">
+            <img src="photo5.jpg" alt="Memory 5">
+            <div class="overlay"><span>View ❤️</span></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Modal Popup -->
+  <div id="photoModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" id="closeModal">&times;</span>
+      <img id="modalImg" src="" alt="Enlarged memory">
+      <p id="modalQuote" class="modal-quote"></p>
+    </div>
+  </div>
+
+  <!-- JavaScript for Modal -->
+  <script>
+    const modal = document.getElementById("photoModal");
+    const modalImg = document.getElementById("modalImg");
+    const modalQuote = document.getElementById("modalQuote");
+    const closeModal = document.getElementById("closeModal");
+    const galleryItems = document.querySelectorAll(".gallery-item");
+
+    galleryItems.forEach(item => {
+      item.addEventListener("click", () => {
+        const img = item.querySelector("img");
+        const quote = item.getAttribute("data-quote");
+        
+        modalImg.src = img.src;
+        modalQuote.textContent = `"${quote}"`;
+        modal.classList.add("show");
+      });
+    });
+
+    closeModal.addEventListener("click", () => {
+      modal.classList.remove("show");
+    });
+
+    // Close modal if user clicks outside the card
+    window.addEventListener("click", (e) => {
+      if (e.target === modal) {
+        modal.classList.remove("show");
+      }
+    });
+
+    // Close modal with Escape key
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        modal.classList.remove("show");
+      }
+    });
+  </script>
+
+</body>
+</html>
